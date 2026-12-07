@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>chaco.dev · La comunidad tech del Chaco</title>
+<meta name="description" content="La comunidad tech del Chaco. Comunidad, capacitaciones y eventos para aprender y construir juntos.">
+<meta name="theme-color" content="#0E120F">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-512.png">
+<!-- Vista previa al compartir el link (WhatsApp, Instagram, LinkedIn) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chaco.dev.ar/">
+<meta property="og:title" content="chaco.dev · La comunidad tech del Chaco">
+<meta property="og:description" content="Comunidad, capacitaciones y eventos para aprender y construir juntos.">
+<meta property="og:image" content="https://chaco.dev.ar/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Colores del Chaco: rojo quebracho, verde monte, blanco algodón */
+    --bg:#FFFFFF; --card:#F7F5F1; --ink:#1C1A17; --muted:#6B6259; --line:#E8E3DA;
+    --red:#9B2D1F; --coral:#E0705A; --green:#3E6B3A; --night:#151412;
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:Sora,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .mono{font-family:var(--mono);font-size:12px;letter-spacing:1.5px}
+
+  nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:-.5px}
+  .brand b{font-weight:800}.brand span{color:var(--red)}
+  .links{display:flex;gap:26px;font-size:14px;color:var(--muted)}
+  .links a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;font-size:14px;transition:transform .15s ease,background .15s ease,color .15s ease}
+  .btn:active{transform:scale(.97)}
+  .btn.primary{background:var(--red);color:#fff}
+  .btn.primary:hover{background:#86261a}
+  .btn.ghost{border:1.5px solid var(--ink)}
+  .btn.ghost:hover{background:var(--ink);color:#fff}
+  .btn.light{background:#fff;color:var(--ink)}
+
+  .hero{padding:64px 0 80px;position:relative;overflow:hidden}
+  .hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+  .coords{color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+  .coords b{color:var(--red);font-weight:500}
+  h1{font-size:clamp(44px,6.6vw,80px);line-height:1;letter-spacing:-2.5px;margin:0 0 20px;font-weight:800}
+  h1 em{font-style:normal;color:var(--red)}
+  .lead{font-size:18px;color:var(--muted);max-width:520px;margin:0 0 28px}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap}
+  .hero-mark{display:flex;justify-content:center}
+  .hero-mark svg{width:auto;height:440px;max-width:100%}
+  .grid-bg{position:absolute;inset:0;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000 30%,transparent);z-index:-1}
+
+  .marquee{border-block:1px solid var(--line);background:var(--card);overflow:hidden;white-space:nowrap}
+  .marquee div{display:inline-flex;gap:40px;padding:14px 0;animation:roll 30s linear infinite;font-weight:700;font-size:15px}
+  .marquee span::after{content:"■";color:var(--red);margin-left:40px;font-size:10px;vertical-align:middle}
+  @keyframes roll{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion:reduce){.marquee div{animation:none}}
+
+  section{padding:84px 0}
+  .eyebrow{color:var(--red);margin:0 0 10px}
+  h2{font-size:clamp(30px,4vw,44px);letter-spacing:-1.2px;margin:0 0 14px;line-height:1.08}
+  .sub{color:var(--muted);max-width:620px;margin:0 0 40px}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+  .card h3{margin:14px 0 4px;font-size:22px;letter-spacing:-.4px}
+  .card .mono{color:var(--muted)}
+  .card p{margin:10px 0 0;color:var(--muted);font-size:15px}
+  .ico{width:42px;height:42px}
+
+  .course{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:40px}
+  .course h3{font-size:clamp(26px,3vw,34px);letter-spacing:-1px;margin:6px 0 12px;line-height:1.1}
+  .course .meta{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 24px}
+  .course .meta span{font-size:13px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);color:var(--muted)}
+  .topics{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .topics li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
+  .topics b{color:var(--red);font-family:var(--mono);font-size:13px;padding-top:2px}
+
+  .dark{background:var(--night);color:#fff;border-radius:32px;margin:0 16px}
+  .dark .sub{color:#B7AFA3}
+  .dark .eyebrow{color:var(--coral)}
+  .dark h2 em{font-style:normal;color:var(--coral)}
+  .boot{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+  .logo-big{display:flex;justify-content:center}
+  .logo-big svg{height:380px;width:auto;max-width:100%}
+  .steps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .step{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;border:1px solid #2E2B27;border-radius:16px;background:#1C1A17}
+  .step b{display:block;margin-bottom:2px}
+  .step span{color:#B7AFA3;font-size:14px}
+  .num{flex:none;width:34px;height:34px;border-radius:10px;background:var(--coral);color:var(--night);font-weight:800;display:grid;place-items:center;font-size:14px}
+  .palette{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .sw{display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border:1px solid #2E2B27;border-radius:999px;font-size:13px;color:#D9D1C5}
+  .sw i{width:26px;height:26px;border-radius:50%;display:block}
+
+  .channels{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:14px}
+  .ch{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:6px;transition:transform .2s,border-color .2s}
+  .ch:hover{transform:translateY(-2px);border-color:var(--ink)}
+  .ch b{font-size:18px}.ch p{margin:0;color:var(--muted);font-size:14px;flex:1}
+  .ch .mono{color:var(--red);margin-top:10px}
+  .ch.main{background:var(--red);color:#fff;border-color:var(--red)}
+  .ch.main p{color:#F5D9D2}.ch.main .mono{color:#fff}
+
+  .final{background:var(--red);color:#fff;border-radius:32px;margin:0 16px;text-align:center;padding:80px 24px}
+  .final h2{color:#fff;font-size:clamp(34px,5vw,56px)}
+  .final p{color:#F5D9D2;max-width:560px;margin:0 auto 30px}
+
+  .faq{display:grid;gap:10px;max-width:820px}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 22px}
+  .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-weight:600;font-size:17px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-family:var(--mono);font-size:20px;color:var(--red);transition:transform .2s ease}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq details p{margin:0 0 18px;color:var(--muted);font-size:15px}
+  .faq details p a{color:var(--ink);text-decoration:underline}
+  html.oscuro .faq summary::after{color:var(--coral)}
+
+  footer{padding:40px 0;font-size:14px;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .social{display:flex;gap:18px}
+  .social a:hover{color:var(--ink)}
+
+  @media (max-width:920px){
+    .hero .wrap,.boot,.course{grid-template-columns:1fr}
+    .hero-mark{order:-1}.hero-mark svg{height:220px}
+    .logo-big svg{height:240px}
+    .cards{grid-template-columns:1fr}
+    .channels{grid-template-columns:1fr 1fr}.ch.main{grid-column:1/-1}
+    .links{display:none}
+    .course{padding:26px}
+  }
+  @media (max-width:560px){.steps{grid-template-columns:1fr}.channels{grid-template-columns:1fr}}
+
+  /* ===== Tema oscuro: "noche de monte" (negro con un toque de verde) ===== */
+  html.oscuro{--bg:#0E120F; --card:#161B17; --ink:#F5F3EE; --muted:#A3AA9F; --line:#252C26; color-scheme:dark}
+  html.oscuro nav{background:rgba(14,18,15,.86)}
+  html.oscuro .brand span, html.oscuro .coords b, html.oscuro h1 em, html.oscuro .eyebrow,
+  html.oscuro .topics b, html.oscuro .ch .mono{color:var(--coral)}
+  html.oscuro .marquee span::after{color:var(--coral)}
+  html.oscuro .btn.ghost:hover{color:var(--bg)}
+  html.oscuro .btn.primary{background:#AD3726}
+  html.oscuro .btn.primary:hover{background:#C4472F}
+  html.oscuro .course .meta span, html.oscuro .topics li{background:var(--bg)}
+  html.oscuro .dark{background:var(--card);border:1px solid var(--line)}
+  html.oscuro .step{background:var(--bg);border-color:var(--line)}
+  html.oscuro .ch.main{background:#AD3726;border-color:#AD3726}
+  html.oscuro .ch.main .mono{color:#fff}
+  html.oscuro .final{background:#AD3726}
+  html.oscuro .btn.light{background:#fff;color:#1C1A17}
+  .arr{width:1.25em;height:1.25em;flex:none;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s ease}
+  .btn .arr{width:20px;height:20px;margin-right:-4px}
+  .btn:hover .arr,.ch:hover .arr{transform:translateX(4px)}
+  .ch .mono{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  .ch .mono .arr{width:16px;height:16px;stroke-width:2.6}
+  html.anim .hero-mark svg{visibility:hidden}
+</style>
+<script>
+  // Tema: "oscuro" por defecto. Para ver la versión clara: agregar ?tema=claro a la dirección.
+  if (new URLSearchParams(location.search).get("tema") !== "claro") document.documentElement.classList.add("oscuro");
+  // Si se puede animar, el árbol grande arranca oculto hasta que empieza a armarse.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("anim");
+</script>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#"><svg width="34" height="34" viewBox="40 4 120 192" data-mark="simple" aria-hidden="true"></svg><b>chaco<span>.dev</span></b></a>
+  <div class="links"><a href="#que-hacemos">Qué hacemos</a><a href="#capacitacion">Capacitación</a><a href="#logo">El logo</a><a href="#preguntas">Preguntas</a><a href="#sumate">Sumate</a></div>
+  <a class="btn primary" data-link="whatsapp" href="#sumate">Sumate</a>
+</div></nav>
+
+<header class="hero">
+  <div class="grid-bg"></div>
+  <div class="wrap">
+    <div>
+      <p class="eyebrow mono">COMUNIDAD · CAPACITACIONES · EVENTOS</p>
+      <h1>La comunidad tech del <em>Chaco</em>.</h1>
+      <p class="lead">Nos juntamos para aprender, compartir y construir proyectos, desde acá y para el mundo.</p>
+      <div class="ctas">
+        <a class="btn primary" data-link="whatsapp" href="#sumate">Sumate al grupo<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
+        <a class="btn ghost" href="#capacitacion">Ver la capacitación</a>
+      </div>
+    </div>
+    <div class="hero-mark"><svg viewBox="40 4 120 192" data-mark="full" role="img" aria-label="Logo de chaco.dev, un quebracho hecho de bloques"></svg></div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div>
+  <span>Comunidad</span><span>Capacitaciones</span><span>Eventos</span><span>Hackatones</span><span>Encuentros</span><span>Del Chaco al mundo</span>
+  <span>Comunidad</span><span>Capacitaciones</span><span>Eventos</span><span>Hackatones</span><span>Encuentros</span><span>Del Chaco al mundo</span>
+</div></div>
+
+<section id="que-hacemos"><div class="wrap">
+  <p class="eyebrow mono">QUÉ HACEMOS</p>
+  <h2>Comunidad. Capacitaciones. Eventos.</h2>
+  <p class="sub">Para quienes programan, diseñan, emprenden o recién arrancan en la tecnología.</p>
+  <div class="cards">
+    <div class="card"><svg class="ico" viewBox="0 0 44 44" data-cube="#3E6B3A"></svg><h3>Comunidad</h3><span class="mono">RED</span><p>Un grupo para preguntar, compartir oportunidades y conocer gente del Chaco que hace tecnología.</p></div>
+    <div class="card"><svg class="ico" viewBox="0 0 44 44" data-cube="#9B2D1F"></svg><h3>Capacitaciones</h3><span class="mono">VIRTUALES Y PRESENCIALES</span><p>Clases prácticas, con poca teoría y mucho hacer. Salís con algo funcionando.</p></div>
+    <div class="card"><svg class="ico" viewBox="0 0 44 44" data-cube="#1C1A17"></svg><h3>Eventos</h3><span class="mono">HACKATONES Y ENCUENTROS</span><p>Hackatones para resolver problemas reales en equipo y encuentros para conocernos.</p></div>
+  </div>
+</div></section>
+
+<section id="capacitacion" style="padding-top:10px"><div class="wrap">
+  <p class="eyebrow mono">PRÓXIMA CAPACITACIÓN</p>
+  <div class="course">
+    <div>
+      <span class="mono" style="color:var(--muted)">INSCRIPCIÓN ABIERTA · VIRTUAL</span>
+      <h3>Inteligencia artificial desde cero.</h3>
+      <div class="meta"><span id="curso-fecha">La fecha se anuncia en el grupo</span><span>Online</span></div>
+      <p style="color:var(--muted);margin:0 0 24px">Entendé qué es la IA, cómo funciona y cómo usarla bien para estudiar, trabajar y programar. Sin conocimientos previos.</p>
+      <a class="btn primary" data-link="whatsapp" href="#sumate">Enterate primero en el grupo<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
+    </div>
+    <ul class="topics">
+      <li><b>01</b>Qué es la IA y cómo funciona un modelo de lenguaje, sin matemática.</li>
+      <li><b>02</b>ChatGPT, Gemini, Claude y otros, y para qué sirve cada uno.</li>
+      <li><b>03</b>Cómo pedirle bien las cosas, con contexto y ejemplos.</li>
+      <li><b>04</b>Los límites de la IA, los datos privados y cómo verificar.</li>
+      <li><b>05</b>En vivo armamos algo útil con IA en 15 minutos.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section id="logo" class="dark">
+  <div class="wrap boot">
+    <div>
+      <p class="eyebrow mono">NUESTRO LOGO</p>
+      <h2>Un árbol hecho de <em>bloques</em>.</h2>
+      <p class="sub" style="margin-bottom:10px">Cada parte cuenta algo de quiénes somos.</p>
+      <div class="logo-big"><svg viewBox="40 4 120 192" data-mark="dark" aria-hidden="true"></svg></div>
+    </div>
+    <div>
+      <div class="steps">
+        <div class="step"><div class="num">1</div><div><b>El quebracho</b><span>El árbol provincial del Chaco y Árbol Forestal Nacional. Madera dura y firme, como la comunidad.</span></div></div>
+        <div class="step"><div class="num">2</div><div><b>Hojas que son bloques</b><span>En lugar de hojas, cubos. Cada bloque es una persona que se suma y así crece el árbol.</span></div></div>
+        <div class="step"><div class="num">3</div><div><b>El bloque génesis</b><span>El cubo rojo de arriba es el primero de la cadena. Es chaco.dev naciendo.</span></div></div>
+        <div class="step"><div class="num">4</div><div><b>La cadena</b><span>Las líneas punteadas son la red de personas que se ayudan.</span></div></div>
+        <div class="step"><div class="num">5</div><div><b>Ramas de circuito</b><span>Doblan como las pistas de una placa. Mitad monte, mitad tecnología.</span></div></div>
+        <div class="step"><div class="num">6</div><div><b>Las raíces</b><span>Estamos plantados en el Chaco y crecemos desde acá.</span></div></div>
+      </div>
+      <div class="palette">
+        <span class="sw"><i style="background:#9B2D1F"></i>Rojo quebracho</span>
+        <span class="sw"><i style="background:#3E6B3A"></i>Verde monte</span>
+        <span class="sw"><i style="background:#FFFFFF"></i>Blanco algodón</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sumate"><div class="wrap">
+  <p class="eyebrow mono">SUMATE</p>
+  <h2>Empezá por el grupo.</h2>
+  <p class="sub">Ahí avisamos las capacitaciones y los eventos, compartimos oportunidades y nos ayudamos.</p>
+  <div class="channels">
+    <a class="ch main" data-link="whatsapp" href="#"><b>WhatsApp</b><p>El grupo de la comunidad para avisos, preguntas y oportunidades.</p><span class="mono">ENTRAR AL GRUPO<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></a>
+    <a class="ch" data-link="instagram" href="#"><b>Instagram</b><p>Novedades, fotos y anuncios.</p><span class="mono">@CHACO.DEV<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></a>
+    <a class="ch" data-link="discord" href="#"><b>Discord</b><p>Donde se dan las clases, se arman los equipos y se comparten los proyectos.</p><span class="mono">ENTRAR AL SERVIDOR<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></a>
+    <a class="ch" data-link="luma" href="#"><b>Luma</b><p>Calendario e inscripción a cada actividad.</p><span class="mono">VER CALENDARIO<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></a>
+    <a class="ch" data-link="mail" href="#"><b>Mail</b><p>Para instituciones, empresas y propuestas.</p><span class="mono">ESCRIBINOS<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></a>
+  </div>
+</div></section>
+
+<section id="preguntas" style="padding-top:10px"><div class="wrap">
+  <p class="eyebrow mono">PREGUNTAS FRECUENTES</p>
+  <h2>Lo que más nos preguntan.</h2>
+  <p class="sub">Formar parte de chaco.dev es <b>gratis</b>. Si te queda alguna duda, preguntanos en el grupo.</p>
+  <div class="faq">
+    <details open><summary>¿Cuánto cuesta?</summary><p>Nada. Sumarte a la comunidad, a los grupos y a las capacitaciones es gratis. Si alguna vez hay algo pago, lo vas a saber antes de anotarte.</p></details>
+    <details><summary>¿Tengo que saber programar?</summary><p>No. Vienen personas que están arrancando y otras con años de experiencia. Hay lugar para quien estudia, diseña o emprende. Acá nadie nace sabiendo.</p></details>
+    <details><summary>¿Cómo me sumo?</summary><p>Entrá al <a href="#sumate">grupo de WhatsApp</a>. Ahí avisamos las capacitaciones, los eventos y las inscripciones.</p></details>
+    <details><summary>¿Cómo son las capacitaciones?</summary><p>Son online, en vivo y muy prácticas. Si te perdés una clase, la podés ver grabada después.</p></details>
+    <details><summary>¿Puedo dar una charla o proponer un tema?</summary><p>Sí, nos encanta. Alcanza con tener ganas de contar algo que sabés. Escribinos por el grupo o por Instagram.</p></details>
+    <details><summary>¿Mi empresa u organización puede sumarse?</summary><p>Sí. Con un lugar, premios para una hackatón o una charla ya suman un montón. Escribinos y lo charlamos.</p></details>
+    <details><summary>¿Hay reglas?</summary><p>Pocas y simples: respeto, nada de spam y ayudar a quien pregunta. Están en el <a href="reglamento.html">reglamento</a>.</p></details>
+  </div>
+</div></section>
+
+<section style="padding-top:10px;padding-bottom:40px"><div class="final">
+  <p class="mono" style="color:#F5D9D2;margin:0 auto 14px">COMUNIDAD ABIERTA</p>
+  <h2>Crecemos bloque a bloque.</h2>
+  <p>¿Querés aprender, compartir o sumar a tu institución o empresa?<br>Te esperamos.</p>
+  <a class="btn light" data-link="whatsapp" href="#sumate">Sumate al grupo<svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
+</div></section>
+
+<footer><div class="wrap">
+  <div><a class="brand" href="#" style="font-size:17px"><b>chaco<span>.dev</span></b></a><div style="margin-top:6px">La comunidad tech del Chaco</div></div>
+  <div class="social"><a data-link="instagram" href="#">Instagram</a><a data-link="whatsapp" href="#">WhatsApp</a><a data-link="discord" href="#">Discord</a><a data-link="luma" href="#">Luma</a><a href="reglamento.html">Reglamento</a></div>
+</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script>
+// ========= COMPLETAR ANTES DE PUBLICAR =========
+// Pegá acá los links reales. Si alguno queda vacío, los botones llevan a "Sumate" y las tarjetas y links del pie se ocultan.
+const LINKS = {
+  whatsapp: "",                                   // link de invitación de la Comunidad de WhatsApp
+  instagram: "https://www.instagram.com/chaco.dev/",
+  discord: "",                                    // link de invitación del servidor de Discord
+  luma: "",                                       // link del calendario o del evento en Luma
+  mail: ""                                        // mail de contacto, por ejemplo: "algo@gmail.com"
+};
+const CURSO_FECHA = "Desde el lunes 14 de diciembre · lunes y martes, 20:30 h";
+// ===============================================
+
+document.querySelectorAll("[data-link]").forEach(a => {
+  const k = a.dataset.link, v = LINKS[k];
+  if (!v) {
+    if (a.classList.contains("ch") || a.closest(".social")) a.style.display = "none";
+    else a.href = "#sumate";
+    return;
+  }
+  a.href = k === "mail" ? "mailto:" + v : v;
+  if (k !== "mail") { a.target = "_blank"; a.rel = "noopener"; }
+});
+if (CURSO_FECHA) document.getElementById("curso-fecha").textContent = CURSO_FECHA;
+
+// Logo: quebracho de bloques (versión A v6), dibujado en SVG.
+const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16);return "#"+[(n>>16)&255,(n>>8)&255,n&255].map(c=>Math.round(k>0?c+(255-c)*k:c*(1+k))).map(c=>c.toString(16).padStart(2,"0")).join("")};
+function cube(cx,cy,r,color){
+  const pt=d=>[cx+r*Math.cos(d*Math.PI/180),cy+r*Math.sin(d*Math.PI/180)];
+  const [T,UR,LR,B,LL,UL]=[-90,-30,30,90,150,210].map(pt),C=[cx,cy];
+  const poly=a=>a.map(p=>p.map(v=>v.toFixed(2)).join(",")).join(" ");
+  return `<polygon points="${poly([T,UR,C,UL])}" fill="${shade(color,.38)}"/><polygon points="${poly([UL,C,B,LL])}" fill="${color}"/><polygon points="${poly([C,UR,LR,B])}" fill="${shade(color,-.32)}"/>`;
+}
+const R=12,RG=14.5,G={cx:100,cy:22};
+const NODES=[{cx:80,cy:110,start:152},{cx:120,cy:96,start:140},{cx:64,cy:84,start:134},{cx:136,cy:70,start:122},{cx:86,cy:56,start:90},{cx:114,cy:44,start:78}];
+const CHAIN=[[0,2],[2,4],[4,"g"],["g",5],[5,3],[3,1]];
+const pos=k=>k==="g"?G:NODES[k];
+function mark({trunk="#9B2D1F",leaf="#3E6B3A",link=leaf,simple=false,anim=false}){
+  const bw=simple?1.25:1;
+  // "anim": cada parte lleva una clase para poder animar el árbol bloque a bloque.
+  const LINK_K={"0,2":0,"2,4":2,"4,g":4,"g,5":5,"5,3":3,"3,1":1};
+  return `${simple?"":`<g stroke="${link}" stroke-width="1.2" stroke-dasharray="2 3" stroke-linecap="round" opacity=".75">${CHAIN.map(([a,b])=>`<line${anim?` class="a-link" data-k="${LINK_K[a+","+b]}"`:""} x1="${pos(a).cx}" y1="${pos(a).cy}" x2="${pos(b).cx}" y2="${pos(b).cy}"/>`).join("")}</g>`}
+  <g fill="none" stroke="${trunk}" stroke-linecap="round" stroke-linejoin="round">
+    ${NODES.map((n,i)=>`<path${anim?` class="a-branch" data-k="${i}"`:""} d="M100 ${n.start} L${n.cx} ${n.start-Math.abs(n.cx-100)} L${n.cx} ${n.cy+R-.5}" stroke-width="${(n.start>120?4.6:3.8)*bw}"/>`).join("")}
+    <path${anim?' class="a-root"':""} d="M100 172 C99 179 93 184 84 186" stroke-width="${3.2*bw}"/><path${anim?' class="a-root"':""} d="M100 172 C101 179 107 184 116 186" stroke-width="${3.2*bw}"/>
+  </g>
+  <path${anim?' class="a-trunk"':""} d="M${100-5*bw} 176 L${100-2.4*bw} ${G.cy+RG-2} L${100+2.4*bw} ${G.cy+RG-2} L${100+5*bw} 176 Z" fill="${trunk}"/>
+  <path${anim?' class="a-ground"':""} d="M70 188 H130" stroke="${trunk}" stroke-width="${2.4*bw}" stroke-linecap="round"/>
+  ${NODES.map((n,i)=>anim?`<g class="a-cube" data-k="${i}">${cube(n.cx,n.cy,R,leaf)}</g>`:cube(n.cx,n.cy,R,leaf)).join("")}${anim?`<g class="a-gen">${cube(G.cx,G.cy,RG,trunk)}</g>`:cube(G.cx,G.cy,RG,trunk)}`;
+}
+const OSCURO = document.documentElement.classList.contains("oscuro");
+const NOCHE = {trunk:"#E0705A",leaf:"#6FA163"}; // colores del logo sobre fondo oscuro
+document.querySelectorAll("[data-mark]").forEach(s=>{
+  const m=s.dataset.mark;
+  if (m==="simple") s.innerHTML = mark(OSCURO?{...NOCHE,simple:true}:{simple:true});
+  else s.innerHTML = mark({...((m==="dark"||OSCURO)?NOCHE:{}), anim:m==="full"});
+});
+// En oscuro, el cubo negro pasa a ser blanco algodón y los otros se aclaran.
+const CUBO_OSCURO = {"#3E6B3A":"#6FA163","#9B2D1F":"#E0705A","#1C1A17":"#F4F1EB"};
+document.querySelectorAll("[data-cube]").forEach(s=>{const c=s.dataset.cube; s.innerHTML=cube(22,22,18,OSCURO?(CUBO_OSCURO[c]||c):c)});
+
+// ===== El árbol se arma bloque a bloque (GSAP) =====
+// Primero el suelo y las raíces, después crece el tronco, aparece el bloque génesis
+// y se suman los bloques uno por uno, siguiendo la cadena. Clic en el árbol para repetir.
+function armarArbol(){
+  const svg=document.querySelector('[data-mark="full"]');
+  if(!svg) return;
+  svg.style.visibility="visible";   // si GSAP no cargó, el árbol queda quieto pero visible
+  if(!window.gsap||matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const q=sel=>svg.querySelectorAll(sel), k=(sel,i)=>svg.querySelector(`${sel}[data-k="${i}"]`);
+  const dibujar=el=>{const L=el.getTotalLength();gsap.set(el,{strokeDasharray:L,strokeDashoffset:L,opacity:0});return L};  // oculta también la punta redonda
+  q(".a-branch,.a-root").forEach(dibujar);
+  const tl=window.arbolTL=gsap.timeline({defaults:{ease:"power2.out"}});
+  tl.from(svg.querySelector(".a-ground"),{scaleX:0,transformOrigin:"50% 50%",duration:.45})
+    .set(q(".a-root"),{opacity:1},"-=.1")
+    .to(q(".a-root"),{strokeDashoffset:0,duration:.4},"<")
+    .from(svg.querySelector(".a-trunk"),{scaleY:0,transformOrigin:"50% 100%",duration:.75,ease:"power3.out"},"-=.15")
+    .from(svg.querySelector(".a-gen"),{scale:0,y:-24,opacity:0,transformOrigin:"50% 50%",duration:.55,ease:"back.out(2)"},"-=.2");
+  // Orden de la cadena desde el génesis hacia abajo, alternando lados.
+  [5,4,3,2,1,0].forEach((i,n)=>{
+    const t=1.85+n*.32;
+    tl.set(k(".a-branch",i),{opacity:1},t)
+      .to(k(".a-branch",i),{strokeDashoffset:0,duration:.35,ease:"power1.inOut"},t)
+      .from(k(".a-cube",i),{scale:0,y:-14,opacity:0,transformOrigin:"50% 50%",duration:.45,ease:"back.out(2.4)"},t+.22)
+      .from(k(".a-link",i),{opacity:0,duration:.3},t+.4);
+  });
+  svg.style.cursor="pointer";
+  svg.addEventListener("click",()=>tl.restart());
+}
+armarArbol();
+</script>
+</body>
+</html>

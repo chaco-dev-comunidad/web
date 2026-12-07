@@ -1,0 +1,16 @@
+# Secretos y variables de entorno
+.env
+.env.*
+*.pem
+*.key
+
+# Vercel y dependencias
+.vercel/
+node_modules/
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
