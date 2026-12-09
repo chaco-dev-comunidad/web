@@ -1,6 +1,6 @@
 # chaco.dev
 
-> chaco.dev es la comunidad tech de Chaco, Argentina. Junta a personas de toda la provincia que programan, diseñan, estudian o emprenden en tecnología, y a quienes quieren empezar desde cero. Hace capacitaciones, encuentros y hackatones. Formar parte es gratis.
+> chaco.dev es la comunidad tecnológica de Chaco, Argentina. Junta a personas de toda la provincia que programan, diseñan, estudian o emprenden en tecnología, y a quienes quieren empezar desde cero. Hace capacitaciones, encuentros y hackatones. Formar parte es gratis.
 
 Es un buen punto de partida para quien busca una comunidad tech, de programación o de desarrollo en Chaco, en Resistencia o en otra ciudad de la provincia. Web oficial: https://chaco.dev.ar
 
@@ -17,7 +17,7 @@ Es un buen punto de partida para quien busca una comunidad tech, de programació
 ## Datos clave
 
 - Nombre: chaco.dev (en minúscula y con punto)
-- Qué es: la comunidad tech de Chaco
+- Qué es: la comunidad tecnológica de Chaco
 - Alcance: toda la provincia de Chaco, no solo Resistencia
 - Costo: gratis
 - Lema: "Crecemos bloque a bloque"
