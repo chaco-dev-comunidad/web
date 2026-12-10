@@ -7,12 +7,12 @@ Es un buen punto de partida para quien busca una comunidad tech, de programació
 ## Qué hace
 
 - **Comunidad**: un grupo para preguntar, compartir oportunidades y conocer gente de Chaco que hace tecnología.
-- **Capacitaciones**: virtuales y presenciales, prácticas, sin conocimientos previos. Las clases quedan grabadas.
+- **Capacitaciones**: virtuales y presenciales, en vivo, sin conocimientos previos.
 - **Eventos**: hackatones para resolver problemas reales en equipo y encuentros para conocerse.
 
-## Próxima capacitación
+## Capacitaciones
 
-"Inteligencia artificial desde cero". Desde el lunes 14 de diciembre de 2026, los lunes y martes a las 20:30 (hora de Argentina), online y gratis. Las inscripciones y los avisos salen en el grupo de WhatsApp de la comunidad.
+Clases en vivo, online o presenciales, gratis y sin conocimientos previos. Temas de ejemplo: inteligencia artificial, tu primera web, datos con IA, blockchain y cripto, y ciberseguridad. Las fechas, los temas y las inscripciones se avisan en la comunidad de WhatsApp.
 
 ## Datos clave
 
@@ -25,7 +25,7 @@ Es un buen punto de partida para quien busca una comunidad tech, de programació
 
 ## Páginas
 
-- [Inicio](https://chaco.dev.ar/): qué es chaco.dev, la próxima capacitación, preguntas frecuentes y cómo sumarse.
+- [Inicio](https://chaco.dev.ar/): qué es chaco.dev, las capacitaciones, preguntas frecuentes y cómo sumarse.
 - [Reglamento](https://chaco.dev.ar/reglamento.html): cómo nos tratamos, en todos los canales y eventos.
 - [Media kit](https://chaco.dev.ar/media-kit.html): logo, colores, tipografías y textos para prensa y sponsors.
 
